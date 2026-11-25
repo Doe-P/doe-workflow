@@ -99,6 +99,7 @@ Resolve the exclude file with `git rev-parse --git-path info/exclude` (works in 
 .cursor/rules/
 docs/implementation/_templates/
 docs/implementation/*/handoffs/
+docs/implementation/*/reviews/
 docs/decisions/adr/0000-template.md
 ```
 Skip a line when `git check-ignore -q <path>` says it is already ignored.

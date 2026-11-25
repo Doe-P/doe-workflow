@@ -46,6 +46,7 @@ Commit with `git commit -m "<subject>" -m "<body>"`.
 ---
 
 ## Completion report ({{IMPLEMENTER}} fills in)
+> After this report Claude runs `/doe-review`. Don't open the PR yourself.
 - **Summary:**
 - **Files changed:**
 - **Tests added:**

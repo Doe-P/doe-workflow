@@ -15,6 +15,7 @@ Developer = approver · GitHub = source of truth for tasks and status).
 <!-- doe:design-tool -->
 | `implementation/<feature_slug>/design/` | Exported PNGs of that feature's approved {{DESIGN_TOOL}} screens and states |
 | `implementation/<feature_slug>/handoffs/` | {{IMPLEMENTER}} handoffs, one per GitHub Issue: `<issue#>-<KEY>-T-NN.md` |
+| `implementation/<feature_slug>/reviews/` | Code review reports, one per review round: `<issue#>-<KEY>-T-NN-r<N>.md` (see Code review) |
 | `implementation/<feature_slug>/test-results/` | One file per PR: `<YYYY-MM-DD>-pr<N>.md` |
 | `implementation/<feature_slug>/legacy/` | Docs written before this structure. Kept unchanged for reference |
 | `decisions/adr/` | Architecture Decision Records: `NNNN-<kebab-title>.md`, numbered from 0001 |
@@ -22,7 +23,7 @@ Developer = approver · GitHub = source of truth for tasks and status).
 Related files outside `docs/`: `AGENTS.md` (must/never rules for agents), `CONTEXT.md` (domain glossary),
 `README.md` (build and run).
 
-Templates (`implementation/_templates/`, `decisions/adr/0000-template.md`) and handoffs are
+Templates (`implementation/_templates/`, `decisions/adr/0000-template.md`), handoffs and review reports are
 local to the AI workflow (excluded in `.git/info/exclude`, set up by `/doe-init`).
 
 Rules:
@@ -40,6 +41,7 @@ Rules:
 | Architecture, API Mapping, ADR | Claude | Developer | G2 |
 | Implementation Plan, Task Breakdown, Testing Strategy, QA Test Cases | Claude | Developer (QA for test cases) | G3 |
 | Handoff | Claude (brief), {{IMPLEMENTER}} (completion report) | — | Derived from approved docs |
+| Code Review report | Claude (`/doe-review`) | — | Before the issue PR is opened |
 | Test Results | {{IMPLEMENTER}} (automated), Claude (review), Developer/QA (manual) | — | Reviewed in the PR (G4) |
 
 ## Status and approval
@@ -97,6 +99,30 @@ PR, or work outside a feature) needs approval from the reviewer(s) the developer
 | G4 | Feature branch → `{{BASE_BRANCH}}` PR + Test Results | Merge after reviewer approval (humans merge) |
 
 Small features may combine G1–G3 in one docs PR if the developer agrees for that feature.
+
+## Code review
+
+Every implemented issue gets an independent review **before its PR is opened**:
+
+1. {{IMPLEMENTER}} finishes the handoff and fills in its completion report.
+2. Claude runs `/doe-review <issue#>` (read-only) and writes
+   `implementation/<feature_slug>/reviews/<issue#>-<KEY>-T-NN-r<N>.md` from the `code-review.md` template.
+3. Status:
+   - **CHANGES REQUESTED** (any Critical or Major) → fix handoff `handoffs/<issue#>-<KEY>-T-NN-fix<N>.md`
+     with the Critical/Major items → {{IMPLEMENTER}} fixes → next round `r<N+1>`.
+   - **BLOCKED** → the developer resolves what the report names (missing requirement, gate cannot run, …).
+   - **APPROVED** (0 Critical, 0 Major, all gates pass, every acceptance criterion verified) → open the
+     issue PR; post the report summary as a PR comment.
+
+| Severity | Meaning | Blocks |
+|---|---|---|
+| Critical | Requirement unmet or wrong logic; crash; security, money or data loss; gate fails | Yes |
+| Major | Breaks a documented project rule; required test missing; unhandled edge case with user impact; leak; scope creep | Yes |
+| Minor | Duplication, naming, missed reuse, small missing test scenario | No |
+| Nit | Preference or polish | No |
+
+A standard counts only if it is written in AGENTS.md / `project/` / rules / lint config, or is the
+consistent pattern of neighbouring code. The review never edits code.
 
 ## Update rules
 
