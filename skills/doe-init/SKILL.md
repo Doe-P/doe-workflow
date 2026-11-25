@@ -74,6 +74,8 @@ Render `{{VAR}}`, apply `doe:requires` markers, delete the marker comments, then
 | `base/CONTEXT.md.tmpl` | `CONTEXT.md` | yes |
 | `base/docs/README.md.tmpl` | `docs/README.md` | yes |
 | `stacks/flutter/docs/project/*.md.tmpl` | `docs/project/*.md` | yes |
+| `stacks/flutter/.github/pull_request_template.md.tmpl` | `.github/pull_request_template.md` | yes |
+| `base/.github/ISSUE_TEMPLATE/*.yml.tmpl` | `.github/ISSUE_TEMPLATE/*.yml` | yes |
 | `base/docs/implementation/_templates/*` + `stacks/flutter/templates/*` | `docs/implementation/_templates/` | local only |
 | `base/docs/decisions/adr/0000-template.md` | `docs/decisions/adr/0000-template.md` | local only |
 | `stacks/flutter/rules/<topic>.md.tmpl` | `.claude/rules/<topic>.md` **and** `.cursor/rules/<topic>.mdc` | local only |
@@ -90,7 +92,16 @@ Rules for rendering:
   Claude gets AGENTS.md through `@AGENTS.md` in CLAUDE.md; Cursor reads root AGENTS.md itself.
 - `docs/project/*.md` describe the code as it is now, from the scan. Keep them short.
 
-### 6. Local-only excludes
+- `.github/` templates: skip a file when the repo already has a PR template (any of
+  `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, `docs/pull_request_template.md`)
+  or an issue form with the same name. The `.yml` files must stay valid YAML after rendering.
+
+### 6. GitHub labels
+The issue templates use labels `bug`, `enhancement`, `type:task`, `status:needs-approval`, `status:ready`.
+If `gh` is authenticated and the repo has a GitHub remote, list the missing ones (`gh label list`) and
+ask before creating them (`gh label create`). Creating labels changes the remote repo; never do it unasked.
+
+### 7. Local-only excludes
 Resolve the exclude file with `git rev-parse --git-path info/exclude` (works in worktrees, where
 `.git` is a file). Append the missing lines (check first; re-runs must not duplicate) under a
 `# doe-workflow (local only)` header:
@@ -104,7 +115,7 @@ docs/decisions/adr/0000-template.md
 ```
 Skip a line when `git check-ignore -q <path>` says it is already ignored.
 
-### 7. Report
+### 8. Report
 - Files written, files skipped (existed), excludes added.
 - Every remaining `TODO(doe-init)` with file:line (`grep -rn "TODO(doe-init)"`).
 - Next steps: review AGENTS.md, fill CONTEXT.md terms, commit the tracked files on a branch.

@@ -4,7 +4,7 @@ Personal AI development workflow shared across projects (local only).
 
 | Path | What |
 |---|---|
-| `skills/doe-init/` | `/doe-init` — sets up a project: AGENTS.md, CLAUDE.md, CONTEXT.md, `docs/`, feature templates, `.claude/rules/`, `.cursor/rules/` |
+| `skills/doe-init/` | `/doe-init` — sets up a project: AGENTS.md, CLAUDE.md, CONTEXT.md, `docs/`, feature templates, `.claude/rules/`, `.cursor/rules/`, `.github/` PR + issue templates |
 | `skills/doe-review/` | `/doe-review <issue#>` — read-only independent code review of an implemented issue before its PR; writes `reviews/<issue#>-<KEY>-T-NN-r<N>.md` |
 | `skills/doe-init/base/` | Stack-independent process files (docs layout, gates, traceability, generic templates) |
 | `skills/doe-init/stacks/<stack>/` | Stack layer. Only `flutter` exists now |

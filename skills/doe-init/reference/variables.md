@@ -14,6 +14,7 @@ If a value can't be detected or asked, write `TODO(doe-init): <what>`.
 | `LANGUAGES` | UI languages, names (e.g. English, Thai) | Translation folders / `supportedLocales`, confirm with user |
 | `LOCALE_CODES` | e.g. `en,th` | Same |
 | `FLAVORS` | e.g. dev / uat / prod | `lib/main_*.dart`, `lib/main/main_*.dart`, `android/app/build.gradle*` productFlavors (names only) |
+| `FLAVOR_OPTIONS` | Flavors as a YAML list body for issue dropdowns, e.g. `dev, uat, prod` (or `production` when there are no flavors) | Derived from `FLAVORS` |
 | `ENTRY_POINTS` | Entry files | Same |
 | `ENV_CONFIG` | Env/flavor settings file | grep for the class that holds base URLs |
 | `RUN_CMD` | How to run | README / `*.sh` scripts / `flutter run --flavor …` |
