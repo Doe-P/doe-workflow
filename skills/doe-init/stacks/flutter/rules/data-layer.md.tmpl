@@ -1,0 +1,11 @@
+---
+description: Data layer (datasources, models, repository implementations, mappers)
+globs: ["{{FEATURES_DIR}}**/data/**/*.dart"]
+---
+# Data layer
+
+- Copy the structure of a neighbouring datasource in the same feature before writing a new one.
+- Datasources: {{ERROR_HANDLING}}
+- Endpoints come from `{{ENDPOINTS_FILE}}`; response codes from {{RESPONSE_CODES}}.
+- Models parse defensively (nullable fields, wrong types) and never reach presentation; map to entities.
+- Never use dio/http directly in a feature; go through {{NETWORK_CLIENT}}.

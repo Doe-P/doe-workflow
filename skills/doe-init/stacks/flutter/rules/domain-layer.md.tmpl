@@ -1,0 +1,10 @@
+---
+description: Domain layer (entities, repositories, use cases, params, policies)
+globs: ["{{FEATURES_DIR}}**/domain/**/*.dart"]
+---
+# Domain layer
+
+- Pure Dart: no `package:flutter/*` UI imports, no data-layer imports, no service locator calls.
+- Repository contracts return {{RESULT_TYPE}}.
+- Use cases follow {{USECASE_BASE}}; one public operation per use case.
+- Business rules that the UI needs go in a policy/entity here, not in widgets.

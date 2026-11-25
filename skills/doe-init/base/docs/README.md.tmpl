@@ -1,0 +1,132 @@
+# Documentation
+
+How this project documents work for the AI development workflow
+(Claude Code = research, planning and docs · {{IMPLEMENTER}} = implements approved Issues ·
+Developer = approver · GitHub = source of truth for tasks and status).
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `project/` | Project-wide reference describing the code as it is now: [overview](project/overview.md), [architecture](project/architecture.md), [tech stack](project/tech-stack.md), [coding conventions](project/coding-conventions.md), [development setup](project/development-setup.md) |
+| `implementation/_templates/` | Reusable templates for feature documents |
+| `implementation/<feature_slug>/` | One folder per feature; slug matches `{{FEATURES_DIR}}<feature_slug>`. `shared/` holds cross-feature work |
+| `implementation/<feature_slug>/api/` | Backend API documents, kept verbatim |
+<!-- doe:design-tool -->
+| `implementation/<feature_slug>/design/` | Exported PNGs of that feature's approved {{DESIGN_TOOL}} screens and states |
+| `implementation/<feature_slug>/handoffs/` | {{IMPLEMENTER}} handoffs, one per GitHub Issue: `<issue#>-<KEY>-T-NN.md` |
+| `implementation/<feature_slug>/test-results/` | One file per PR: `<YYYY-MM-DD>-pr<N>.md` |
+| `implementation/<feature_slug>/legacy/` | Docs written before this structure. Kept unchanged for reference |
+| `decisions/adr/` | Architecture Decision Records: `NNNN-<kebab-title>.md`, numbered from 0001 |
+
+Related files outside `docs/`: `AGENTS.md` (must/never rules for agents), `CONTEXT.md` (domain glossary),
+`README.md` (build and run).
+
+Templates (`implementation/_templates/`, `decisions/adr/0000-template.md`) and handoffs are
+local to the AI workflow (excluded in `.git/info/exclude`, set up by `/doe-init`).
+
+Rules:
+- Only create the documents a piece of work needs. Existing features get a folder when new work touches them.
+- One fact, one place. `AGENTS.md` holds the must/never rules; `project/` explains them; `CONTEXT.md` defines terms.
+- Task status lives in GitHub Issues and PRs only, never in docs.
+
+## Ownership
+
+| Document | Author | Approver | Gate |
+|---|---|---|---|
+| `project/*` | Claude | Developer | On change |
+| Feature README | Claude | — | Kept current by Claude |
+| Requirements, API Spec, User Flow, UI/UX Spec | Claude | Developer | G1 |
+| Architecture, API Mapping, ADR | Claude | Developer | G2 |
+| Implementation Plan, Task Breakdown, Testing Strategy, QA Test Cases | Claude | Developer (QA for test cases) | G3 |
+| Handoff | Claude (brief), {{IMPLEMENTER}} (completion report) | — | Derived from approved docs |
+| Test Results | {{IMPLEMENTER}} (automated), Claude (review), Developer/QA (manual) | — | Reviewed in the PR (G4) |
+
+## Status and approval
+
+Every feature document except handoffs and test results starts with front matter:
+
+```yaml
+---
+title: <Document title>
+feature: <feature_slug>
+key: <KEY>
+doc_type: <requirements | architecture | ...>
+status: Draft            # Draft | In Review | Approved | Superseded
+owner: Claude Code
+approver: <developer GitHub handle>
+approved_in: <PR link>
+updated: YYYY-MM-DD
+related: [<KEY>-REQ-01, ADR-0001, #123]
+---
+```
+
+## Branches
+
+Each feature gets a feature branch `feature/impl-<feature-slug>`, created from `{{BASE_BRANCH}}` before the
+first docs PR. All of the feature's work goes into it; nothing of the feature goes into `{{BASE_BRANCH}}`
+directly.
+
+| Branch | From | PR into | Approved by | Merged by |
+|---|---|---|---|---|
+| `feature/impl-<feature-slug>` | `{{BASE_BRANCH}}` | `{{BASE_BRANCH}}`, once every issue is done | Reviewer(s) the developer picks — G4 | A human |
+| `docs/<feature-slug>` | feature branch | feature branch | Developer — G1–G3 | The developer |
+| `<prefix>/<issue#>-<slug>` | feature branch | feature branch | Developer | The developer |
+
+- Keep the feature branch current with a merge PR from `{{BASE_BRANCH}}` into it. Never rebase it.
+- Work outside a feature (a standalone bug fix or chore) still branches from `{{BASE_BRANCH}}` and targets `{{BASE_BRANCH}}`, with G4 reviewer approval.
+
+**Docs approval (G1–G3) = the developer's approval only. No reviewers are needed.** Claude opens a
+docs-only PR into the feature branch (`docs(<feature>): …`) with the documents set to `In Review` and no
+reviewers requested. When the developer approves, in chat or on the PR, Claude sets
+`status: Approved` and `approved_in: <PR>` and may create the GitHub Issues right away.
+The developer merges the docs PR.
+
+**Issue approval = the developer's approval only.** Each issue PR into the feature branch is
+approved and merged by the developer.
+
+**Code approval (G4) = reviewer approval.** A code PR into `{{BASE_BRANCH}}` or the release branch (the feature branch
+PR, or work outside a feature) needs approval from the reviewer(s) the developer picks
+({{REVIEWERS}}; ask each time) before a human merges it.
+
+| Gate | Documents | Unblocks |
+|---|---|---|
+| G1 | Requirements, API Spec, User Flow, UI/UX Spec, feature KEY | Architecture |
+| G2 | Architecture, API Mapping, ADRs | Planning |
+| G3 | Implementation Plan, Task Breakdown, Testing Strategy, QA Test Cases | Creating GitHub Issues |
+| G4 | Feature branch → `{{BASE_BRANCH}}` PR + Test Results | Merge after reviewer approval (humans merge) |
+
+Small features may combine G1–G3 in one docs PR if the developer agrees for that feature.
+
+## Update rules
+
+1. Changing an Approved document sets it back to `In Review`, adds a changelog line, and needs a new docs PR. Typos and broken links don't.
+2. A requirement change after Issues exist: Claude updates the affected tasks and handoffs and comments on each affected Issue.
+3. Accepted ADRs are never rewritten. Write a new ADR and mark the old one `Superseded by ADR-XXXX`.
+4. If the implementation differs from the docs, the code PR updates the affected document in the same PR.
+5. Claude updates the feature README traceability matrix when an Issue is created, a PR is opened or merged, and test results are added.
+6. `project/*` changes only when a PR changes project-wide architecture, stack, conventions or setup.
+7. Backend answers are recorded in requirements.md (Open questions → Answer) with date and channel, then propagated per rule 1.
+
+## Traceability
+
+| Item | Format | Example |
+|---|---|---|
+| Feature key | 3–5 uppercase letters, proposed in the feature README, approved at G1 | `BILL` |
+| Requirement | `<KEY>-REQ-NN` | `BILL-REQ-03` |
+| Decision | `<KEY>-D-NN` | `BILL-D-02` |
+| Open question | `<KEY>-Q-NN` | `BILL-Q-05` |
+| Task | `<KEY>-T-NN` | `BILL-T-02` |
+| Test case | `<KEY>-TC-NN` | `BILL-TC-07` |
+| ADR | `ADR-NNNN` | `ADR-0001` |
+
+- **Issue:** title `[BILL-T-02] <title>`; body links requirement IDs, the task section and the handoff path; labels `type:task`, `agent:cursor`, `status:*`.
+- **Branch:** `<feature|bugfix|refactor|chore>/<issue#>-<slug>` from the feature branch `feature/impl-<feature-slug>` (see Branches)
+- **Handoff:** `handoffs/<issue#>-<KEY>-T-NN.md`
+- **Commits:** `type(scope): subject (#<issue>)`
+- **Issue PR (into the feature branch):** `Closes #<issue>`, `Implements: <KEY>-T-NN`, `Covers: <KEY>-REQ-NN`, link to test results.
+- **Feature PR (feature branch → `{{BASE_BRANCH}}`):** `Closes #<issue>` for every issue of the feature (GitHub closes issues only on merge into `{{BASE_BRANCH}}`), links to all test results.
+- **Test Results:** names the PR and commit; each test case row names its requirement.
+- **Feature README:** the traceability matrix joins all of these.
+
+`grep -r BILL-REQ-03 docs/` finds every reference to a requirement.

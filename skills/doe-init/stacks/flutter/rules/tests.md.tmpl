@@ -1,0 +1,13 @@
+---
+description: Writing and changing tests
+globs: ["test/**/*.dart"]
+---
+# Tests
+
+- Put the test at the mirror path of the file under test (`lib/a/b.dart` → `test/a/b_test.dart`).
+- Copy the setup of the nearest existing test for the same layer before writing a new style.
+- Mock with {{TEST_LIBS}}; never call the real network, storage or platform channels.
+- Cover per public method: success, failure result, unexpected exception, and null/empty data where it can occur.
+- State tests: assert the full emitted sequence, not only the last state.
+- Bug fix: write the test first and confirm it fails on the code before the fix; say so in the report.
+- Run the single file while working (`flutter test <path>`), the full suite before done.

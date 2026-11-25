@@ -1,0 +1,22 @@
+# Development setup
+
+Prerequisites and build commands are in [README.md](../../README.md). This page lists what the
+AI workflow needs on top of that.
+
+Flutter {{FLUTTER_VERSION}}.
+
+## Run
+
+```sh
+{{RUN_CMD}}
+```
+
+Secret and signing files ({{FORBIDDEN_FILES}}) are not in git; get them from the team.
+
+## Checks before a PR
+
+```sh
+flutter analyze                    # 0 errors, no new issues vs {{BASE_BRANCH}}
+flutter test --reporter json       # all tests pass
+dart format <changed files>
+```

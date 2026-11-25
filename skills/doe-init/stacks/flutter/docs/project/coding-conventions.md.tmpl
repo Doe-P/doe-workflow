@@ -1,0 +1,21 @@
+# Coding conventions
+
+Follow the code around you. When features differ, match the feature you are changing.
+
+## Code
+
+- Lints: `analysis_options.yaml` ({{LINT_SETUP}}). A change must add no `flutter analyze` errors and no new issues.
+- Format with `dart format` (changed files only).
+- Place new code in the layers described in [architecture](architecture.md); register it in DI.
+- Endpoints in `{{ENDPOINTS_FILE}}`; response codes from {{RESPONSE_CODES}}, never string literals.
+- Colors and text styles from `{{THEME_FILE}}`.
+- Text: every key in {{TRANSLATION_PATHS}} for {{LOCALE_CODES}}. Never hand-edit {{GENERATED_DIRS}}.
+
+## Tests
+
+- `test/` mirrors `lib/`. Use {{TEST_LIBS}}.
+- New logic (use cases, policies, state, mappers) gets unit tests.
+
+## Git
+
+See `AGENTS.md` → Git and `docs/README.md` → Branches.

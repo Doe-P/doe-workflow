@@ -1,0 +1,67 @@
+# AGENTS.md — Shared rules for all coding agents
+
+## Project
+Flutter app `{{PROJECT_NAME}}` ({{PRODUCT_DESC}}, {{PLATFORMS}}). Flutter {{FLUTTER_VERSION}}, Dart {{DART_SDK}}.
+Languages: {{LOCALE_CODES}}. Flavors: {{FLAVORS}} ({{ENTRY_POINTS}}).
+Follow the existing code. Never invent new architecture, packages, or folder conventions.
+Domain terms: `CONTEXT.md`. Details: `docs/project/` (start at `docs/README.md`).
+
+## Architecture (as-is)
+<!-- Describe the real layout from the scan. Example shape for clean architecture; replace with what exists. -->
+- `{{CORE_DIR}}` — shared: {{CORE_SUBDIRS}}.
+- `{{FEATURES_DIR}}<feature>/`
+{{LAYER_LAYOUT}}
+- Dependency direction: presentation → domain ← data. Domain never imports Flutter UI.
+
+## Required patterns
+- Results: {{RESULT_TYPE}} in datasource, repository, use case.
+- Datasources: {{ERROR_HANDLING}}
+- Use cases: {{USECASE_BASE}}
+- Endpoints in `{{ENDPOINTS_FILE}}`. Response codes via {{RESPONSE_CODES}}; never string literals.
+- State: {{STATE_PATTERN}}
+- DI: {{DI_LIB}}, setup in `{{DI_PATH}}`.
+- Routing: {{ROUTER}} in `{{ROUTER_FILE}}`; paths in `{{ROUTE_PATHS_FILE}}`; args {{ROUTE_ARGS}}.
+- i18n: every user-facing string in {{TRANSLATION_PATHS}} for ALL of {{LOCALE_CODES}}. No hard-coded UI strings.
+  Never edit generated code by hand: {{GENERATED_DIRS}}.
+<!-- doe:requires flutter_screenutil -->
+- Sizing via flutter_screenutil (design size {{SIZING}}).
+- Colors and text styles from `{{THEME_FILE}}`.
+- Reuse before writing: check `{{CORE_DIR}}` widgets, helpers, utils, extensions.
+
+## Naming quirks — keep as-is
+{{NAMING_QUIRKS}}
+Match the naming of the feature you are editing. Renames only via a dedicated issue.
+
+## Tests
+- Mirror `lib/` under `test/`. Use {{TEST_LIBS}}.
+- New/changed datasource, repository, use case, policy, mapper and state logic needs unit tests.
+- A bug fix ships with a test that fails before the fix.
+
+## Quality gates (must pass before a task is "done")
+1. `flutter analyze` — 0 errors and no NEW issues vs baseline ({{BASELINE_SHA}}: {{ANALYZE_BASELINE}}).
+2. `flutter test --reporter json` — 0 failures (baseline {{TEST_BASELINE}} passing). Judge from the JSON
+   summary, not the last log line.
+
+## Commands
+- `flutter pub get`
+- Run: {{RUN_CMD}}
+
+## Forbidden
+- Reading, printing, editing or committing: {{FORBIDDEN_FILES}}.
+- Changing `pubspec.yaml` dependencies, version, flavors, signing, CI workflows, generated code
+  or native (`android/`, `ios/`) config unless the issue explicitly says so.
+- Touching files outside the issue's scope; drive-by refactors or formatting of unrelated code.
+- `git add -A`, `git add .`, `git commit -a` — stage explicit paths only.
+- Amending, rebasing, force-pushing, merging PRs, pushing to `{{BASE_BRANCH}}` or to an existing
+  feature branch, creating releases.
+
+## Git
+- Feature work uses a feature branch `feature/impl-<feature-slug>`, created from `{{BASE_BRANCH}}`:
+  - Docs: `docs/<feature-slug>` from the feature branch; the docs PR targets the feature branch.
+  - Issues: `feature/`, `bugfix/`, `refactor/`, `chore/` + `<issue#>-<slug>` from the feature branch;
+    the PR targets the feature branch.
+  - Only the feature branch is merged into `{{BASE_BRANCH}}`, after all its issues are done.
+    Sync `{{BASE_BRANCH}}` into the feature branch with a merge PR, never a rebase.
+- Work outside a feature: branch from `{{BASE_BRANCH}}` as `<prefix>/<issue#>-<slug>`; the PR targets `{{BASE_BRANCH}}`.
+- Commits: Conventional Commits `type(scope): subject (#issue)` (feat, fix, refactor, perf, chore, test, docs).
+- PR body: `## Summary`, `## Test plan` (checkboxes), `## Traceability`, `Closes #<issue>`.

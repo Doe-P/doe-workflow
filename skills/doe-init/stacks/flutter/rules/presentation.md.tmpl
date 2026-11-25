@@ -1,0 +1,11 @@
+---
+description: Presentation layer (pages, widgets, state)
+globs: ["{{FEATURES_DIR}}**/presentation/**/*.dart"]
+---
+# Presentation layer
+
+- State: {{STATE_PATTERN}}. Match the neighbouring screen.
+- No hard-coded user-facing text: add keys for {{LOCALE_CODES}} (see translations rule).
+- No hard-coded colors or text styles: use `{{THEME_FILE}}`.
+- Do not import data-layer implementations or models; talk to use cases.
+- Reuse widgets from `{{CORE_DIR}}` before creating new ones.

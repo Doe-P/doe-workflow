@@ -1,0 +1,37 @@
+# Architecture
+
+Describes the code as it is. Change this file only when a PR changes project-wide architecture.
+
+## Layers
+
+| Layer | Contents |
+|---|---|
+<!-- One row per layer folder actually used (e.g. data/, domain/, presentation/), with sub-folders as spelled. -->
+
+Shared code is in `{{CORE_DIR}}`.
+
+## Data flow
+
+```
+<!-- e.g. Page → Cubit → UseCase → Repository → DataSource → {{NETWORK_CLIENT}} → API -->
+```
+
+- Results: {{RESULT_TYPE}}.
+- Endpoints: `{{ENDPOINTS_FILE}}`. Response codes: {{RESPONSE_CODES}}.
+- Use cases: {{USECASE_BASE}}.
+
+## State
+
+{{STATE_PATTERN}}
+
+## Dependency injection
+
+{{DI_LIB}} in `{{DI_PATH}}`. <!-- registration style per layer, from the scan -->
+
+## Navigation
+
+{{ROUTER}} in `{{ROUTER_FILE}}`. Paths in `{{ROUTE_PATHS_FILE}}`. Arguments: {{ROUTE_ARGS}}.
+
+## Localization
+
+{{I18N_LIB}}; the app loads {{TRANSLATION_PATHS}}.
