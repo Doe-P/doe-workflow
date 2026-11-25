@@ -43,7 +43,7 @@ Write every question and the final report in the user's language. Generated file
 ### 1. Preflight
 1. Resolve the target dir. It must be a git repo (`git rev-parse --show-toplevel`). If not, stop and ask.
 2. Detect the stack. `pubspec.yaml` with a `flutter:` SDK dependency → `flutter`. Anything else → stop:
-   "Only the flutter stack exists in ~/doe-workflow for now."
+   "Only the flutter stack exists in doe-workflow for now."
 3. List which target files already exist (the file list in step 5). Tell the user in one line.
 4. `--dry-run`: run steps 2–3 and print the plan (files + variables), write nothing.
 

@@ -11,7 +11,7 @@ Personal AI development workflow shared across projects (local only).
 ## Install (once per machine)
 
 ```sh
-ln -s ~/doe-workflow/skills/doe-init ~/.claude/skills/doe-init
+ln -s ~/Desktop/personal/doe-workflow/skills/doe-init ~/.claude/skills/doe-init
 ```
 
 Edits in this folder take effect in every project immediately (start a new Claude Code session
