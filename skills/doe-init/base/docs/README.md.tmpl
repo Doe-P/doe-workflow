@@ -46,7 +46,8 @@ Rules:
 
 ## Status and approval
 
-Every feature document except handoffs and test results starts with front matter:
+Every feature document except handoffs, code review reports and test results starts with front matter
+(review reports carry their own front matter and review status; see Code review):
 
 ```yaml
 ---
@@ -102,27 +103,32 @@ Small features may combine G1–G3 in one docs PR if the developer agrees for th
 
 ## Code review
 
-Every implemented issue gets an independent review **before its PR is opened**:
+Every implemented issue gets an independent review **before its PR is opened**. This includes work
+outside a feature (standalone `<prefix>/<issue#>-<slug>` PRs into `{{BASE_BRANCH}}`); its report goes in the
+feature folder of the code it changes, or `implementation/shared/reviews/` when it spans features.
 
 1. {{IMPLEMENTER}} finishes the handoff and fills in its completion report.
-2. Claude runs `/doe-review <issue#>` (read-only) and writes
-   `implementation/<feature_slug>/reviews/<issue#>-<KEY>-T-NN-r<N>.md` from the `code-review.md` template.
+2. Claude runs `/doe-review <issue#>`. The review does not modify code; its only output is the report
+   `implementation/<feature_slug>/reviews/<issue#>-<KEY>-T-NN-r<N>.md` (from the `code-review.md` template).
 3. Status:
    - **CHANGES REQUESTED** (any Critical or Major) → fix handoff `handoffs/<issue#>-<KEY>-T-NN-fix<N>.md`
      with the Critical/Major items → {{IMPLEMENTER}} fixes → next round `r<N+1>`.
-   - **BLOCKED** → the developer resolves what the report names (missing requirement, gate cannot run, …).
+   - **BLOCKED** → the developer resolves what the report names (missing requirement, gate cannot run, …),
+     then Claude re-runs `/doe-review` as round `r<N+1>`. No PR without an APPROVED round.
    - **APPROVED** (0 Critical, 0 Major, all gates pass, every acceptance criterion verified) → open the
-     issue PR; post the report summary as a PR comment.
+     issue PR.
+4. When the PR is opened, Claude posts the **full report of every round** as PR comments (oldest first).
+   The report files stay local; the PR comments are the record.
 
 | Severity | Meaning | Blocks |
 |---|---|---|
 | Critical | Requirement unmet or wrong logic; crash; security, money or data loss; gate fails | Yes |
-| Major | Breaks a documented project rule; required test missing; unhandled edge case with user impact; leak; scope creep | Yes |
-| Minor | Duplication, naming, missed reuse, small missing test scenario | No |
+| Major | Breaks a documented project rule (below); required test missing; unhandled edge case with user impact; leak; scope creep | Yes |
+| Minor | Duplication, naming, missed reuse, small missing test scenario; departs from a neighbouring-code pattern that is not documented | No |
 | Nit | Preference or polish | No |
 
-A standard counts only if it is written in AGENTS.md / `project/` / rules / lint config, or is the
-consistent pattern of neighbouring code. The review never edits code.
+A documented project rule is one written in AGENTS.md, `project/`, rules or lint config. A consistent
+pattern of neighbouring code that is not documented counts as Minor at most. Anything else is an opinion (Nit).
 
 ## Update rules
 
@@ -130,7 +136,7 @@ consistent pattern of neighbouring code. The review never edits code.
 2. A requirement change after Issues exist: Claude updates the affected tasks and handoffs and comments on each affected Issue.
 3. Accepted ADRs are never rewritten. Write a new ADR and mark the old one `Superseded by ADR-XXXX`.
 4. If the implementation differs from the docs, the code PR updates the affected document in the same PR.
-5. Claude updates the feature README traceability matrix when an Issue is created, a PR is opened or merged, and test results are added.
+5. Claude updates the feature README traceability matrix when an Issue is created, a review round ends, a PR is opened or merged, and test results are added.
 6. `project/*` changes only when a PR changes project-wide architecture, stack, conventions or setup.
 7. Backend answers are recorded in requirements.md (Open questions → Answer) with date and channel, then propagated per rule 1.
 
@@ -148,7 +154,9 @@ consistent pattern of neighbouring code. The review never edits code.
 
 - **Issue:** title `[BILL-T-02] <title>`; body links requirement IDs, the task section and the handoff path; labels `type:task`, `agent:cursor`, `status:*`.
 - **Branch:** `<feature|bugfix|refactor|chore>/<issue#>-<slug>` from the feature branch `feature/impl-<feature-slug>` (see Branches)
-- **Handoff:** `handoffs/<issue#>-<KEY>-T-NN.md`
+- **Handoff:** `handoffs/<issue#>-<KEY>-T-NN.md`; fix handoff after review round N: `handoffs/<issue#>-<KEY>-T-NN-fix<N>.md`
+- **Code review:** `reviews/<issue#>-<KEY>-T-NN-r<N>.md` (local); full text in the PR comments. The feature README
+  matrix links the PR, not the local files.
 - **Commits:** `type(scope): subject (#<issue>)`
 - **Issue PR (into the feature branch):** `Closes #<issue>`, `Implements: <KEY>-T-NN`, `Covers: <KEY>-REQ-NN`, link to test results.
 - **Feature PR (feature branch → `{{BASE_BRANCH}}`):** `Closes #<issue>` for every issue of the feature (GitHub closes issues only on merge into `{{BASE_BRANCH}}`), links to all test results.

@@ -1,6 +1,6 @@
 ---
 name: doe-review
-description: Independent code review of an implemented issue (usually Cursor's work from a handoff) before its PR is opened. Read-only - verifies requirements, architecture, code quality, tests and quality gates against the project's own AGENTS.md, docs and code, then writes a review report. Use when the user asks to review an implemented task/handoff/branch, or after an implementer posts a completion report.
+description: Independent code review of an implemented issue (usually Cursor's work from a handoff) before its PR is opened. Does not modify code - verifies requirements, architecture, code quality, tests and quality gates against the project's own AGENTS.md, docs and code, then writes a review report. Use when the user asks to review an implemented task/handoff/branch, or after an implementer posts a completion report.
 argument-hint: "<issue# | handoff path | branch> [round]"
 ---
 
@@ -11,13 +11,13 @@ Write the report in English; talk to the user in their language.
 
 ## Hard rules
 
-- **Read-only.** Never edit, format, stage, commit or push source code during the review.
-  Allowed writes: the review report file only. Running gates and tests is allowed.
+- **Does not modify code.** Never edit, format, stage, commit or push source code during the review.
+  The only file it writes is the review report. Running gates and tests is allowed.
 - **Not "it compiles".** Passing analyze/tests is necessary, never sufficient, for APPROVED.
 - **Evidence for every issue:** `file:line`, plus the rule or reference file it breaks.
-- **Never invent standards.** A standard exists only if it is in AGENTS.md, `docs/project/`,
-  `.claude/rules/`, lint config, or is the consistent pattern of the neighbouring code
-  (name the file you compared with). Otherwise it is an opinion → Minor or Nit at most.
+- **Never invent standards.** A documented rule is one in AGENTS.md, `docs/project/`, `.claude/rules/`
+  or lint config — breaking it can be Major. Departing from a consistent but undocumented pattern of
+  the neighbouring code (name the file you compared with) is Minor at most. Anything else is a Nit.
 - **Defects vs improvements:** keep them apart (severity below). Style preferences are never Critical/Major.
 - **Pre-existing problems** in untouched lines are not issues of this task. Mention them once
   under Final recommendation as follow-ups, without severity.
@@ -28,12 +28,16 @@ Write the report in English; talk to the user in their language.
 |---|---|---|
 | Critical | Requirement not met or wrong business logic; crash; security, money or data loss; gate fails; secrets or forbidden files touched | Yes |
 | Major | Breaks a documented project rule (architecture, layer, DI, i18n, forbidden change); required test missing; unhandled edge case or error path with user impact; leak; scope creep beyond the handoff | Yes |
-| Minor | Real but low-impact: duplication, unclear naming, reuse missed, small missing test scenario | No (recommended) |
+| Minor | Real but low-impact: duplication, unclear naming, reuse missed, small missing test scenario, departs from an undocumented neighbouring-code pattern | No (recommended) |
 | Nit | Preference or polish | No |
 
 Status: **APPROVED** = 0 Critical, 0 Major, all gates pass, every acceptance criterion verified.
 **CHANGES REQUESTED** = any Critical/Major. **BLOCKED** = cannot judge (handoff or requirements
-missing/contradictory, gates cannot run, code does not build, wrong base) — say what unblocks it.
+missing/contradictory, gates cannot run, code does not build, wrong base) — say what unblocks it;
+after that is resolved, review again as round N+1. No PR without an APPROVED round.
+
+Standalone issues (no feature, branch `<prefix>/<issue#>-<slug>` into the base branch) are reviewed the
+same way; the report goes in the feature folder of the code they change, or `docs/implementation/shared/reviews/`.
 
 ## Steps
 
@@ -74,6 +78,5 @@ In chat: status, the severity counts, every Critical/Major (one line each with f
 the report. Then:
 - CHANGES REQUESTED → offer a fix handoff `handoffs/<N>-<KEY>-T-NN-fix<round>.md` listing only the
   Critical/Major items (Minor only if the user picks them).
-- APPROVED → the PR may be opened; when it is, post a summary of the report as a PR comment
-  (status, counts, gates, link to nothing local — paste the summary, the report file is local only).
-  Ask before posting.
+- APPROVED → the PR may be opened. When it is, post the **full report of every round** as PR comments,
+  oldest first (the report files are local only; the PR comments are the record). Ask before posting.
