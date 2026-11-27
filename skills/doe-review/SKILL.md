@@ -79,13 +79,18 @@ for every locale, no hand-edited generated files).
 Copy `docs/implementation/_templates/code-review.md` (fallback: the copy next to this skill in
 `../doe-init/base/docs/implementation/_templates/`) to
 `docs/implementation/<feature>/reviews/<N>-<KEY>-T-NN-r<round>.md` and fill every section.
-Delete template rows that don't apply; never leave placeholder text.
+Delete template rows that don't apply; never leave placeholder text. Delete "Previous round" in round 1
+and Copy / Design compliance for non-UI tasks. Fill the implementer columns from the completion report
+and your own columns from what you verified; a claim that does not hold is an issue. Set the status
+by the template's status rules, then write the "Summary for the PR comment" last.
 
 ### 7. Report back
-In chat: status, the severity counts, every Critical/Major (one line each with file:line), path of
-the report. Then:
+In chat: the "Summary for the PR comment" block and the path of the report. Then:
 - CHANGES REQUESTED → offer a fix handoff `handoffs/<N>-<KEY>-T-NN-fix<round>.md` from the handoff template:
   fill "Fix round" (this report, the reviewed commit, the item IDs) and narrow In scope to those items.
   It lists only the Critical/Major items (Minor only if the user picks them). Same branch and worktree.
 - APPROVED → the PR may be opened. When it is, post the **full report of every round** as PR comments,
-  oldest first (the report files are local only; the PR comments are the record). Ask before posting.
+  oldest first, each starting with its summary block (the report files are local only; the PR comments
+  are the record). Ask before posting.
+- Pre-existing issues listed in section 8 → offer to open a separate GitHub Issue for each; never fold
+  them into the fix handoff.
