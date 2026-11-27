@@ -43,9 +43,14 @@ same way; the report goes in the feature folder of the code they change, or `doc
 
 ### 1. Locate the work
 From the argument find: the handoff (`docs/implementation/*/handoffs/<N>-*.md`), its feature folder,
-the branch/worktree (`git worktree list`), and the base (handoff "Base", else the feature branch).
+the branch/worktree (`git worktree list`), and the base (handoff "Base", else the feature branch
+`feature/impl-<feature>`; the base branch only for a standalone issue). A Base that is not the branch the
+work was cut from (e.g. the base branch for a feature issue) makes the diff wrong: report BLOCKED.
+Read the completion report: the commit to review (must equal the branch HEAD, else BLOCKED until it is
+updated), the per-AC evidence, gate results and red-before claim. Treat them as claims to verify.
 Round = previous reports in `docs/implementation/<feature>/reviews/` + 1. Read the previous round:
-its Critical/Major issues must each be re-checked and marked fixed / not fixed.
+its Critical/Major issues must each be re-checked and marked fixed / not fixed. For a fix round, read
+the fix handoff's "Fix round" items and the report's "Fix items" answers.
 
 ### 2. Read the standard before the code
 AGENTS.md, CLAUDE.md, the handoff (scope, acceptance criteria, patterns to copy, tests to add),
@@ -55,6 +60,7 @@ the requirements and architecture sections it cites, `.claude/rules/` matching t
 `git diff --stat <base>...HEAD` and the full diff, in the worktree. For each changed file open
 the whole file plus one neighbouring file of the same layer for pattern comparison.
 Check scope: every changed file must be in the handoff's "In scope" list (or clearly required by it).
+Fix round: also read `git diff <previous reviewed commit>..HEAD`; changes beyond the listed fix items are scope creep.
 
 ### 4. Run the gates
 Run every quality gate in AGENTS.md in the worktree, judge from machine output (e.g. the JSON
@@ -66,6 +72,8 @@ the tree is identical afterwards (`git status`, `git diff --stat`). If not verif
 Go through sections 2–5 of the template: requirements (each acceptance criterion → evidence),
 architecture, code quality (including dispose/cancel of controllers, streams, subscriptions,
 timers; rebuild/perf hot spots), tests (scenarios per changed logic, not just file existence).
+Check every row of the handoff's "Error paths" (handled as stated, and tested) and "Copy" (keys present
+for every locale, no hand-edited generated files).
 
 ### 6. Write the report
 Copy `docs/implementation/_templates/code-review.md` (fallback: the copy next to this skill in
@@ -76,7 +84,8 @@ Delete template rows that don't apply; never leave placeholder text.
 ### 7. Report back
 In chat: status, the severity counts, every Critical/Major (one line each with file:line), path of
 the report. Then:
-- CHANGES REQUESTED → offer a fix handoff `handoffs/<N>-<KEY>-T-NN-fix<round>.md` listing only the
-  Critical/Major items (Minor only if the user picks them).
+- CHANGES REQUESTED → offer a fix handoff `handoffs/<N>-<KEY>-T-NN-fix<round>.md` from the handoff template:
+  fill "Fix round" (this report, the reviewed commit, the item IDs) and narrow In scope to those items.
+  It lists only the Critical/Major items (Minor only if the user picks them). Same branch and worktree.
 - APPROVED → the PR may be opened. When it is, post the **full report of every round** as PR comments,
   oldest first (the report files are local only; the PR comments are the record). Ask before posting.
