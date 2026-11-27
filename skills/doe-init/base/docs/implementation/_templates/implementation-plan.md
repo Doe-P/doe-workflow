@@ -13,6 +13,8 @@ related: []
 
 # Implementation Plan — <Feature>
 
+Questions raised while planning go to Open questions in requirements.md (`Blocks: G3` unless they can wait).
+
 ## 1. Scope
 - In scope (REQ IDs):
 - Out of scope:
@@ -24,12 +26,14 @@ related: []
 | Phase | Tasks | Depends on (task / backend deploy / decision) |
 |---|---|---|
 
-## 4. Risks & mitigation
+## 4. Delivery risks & mitigation
+Schedule, backend deploys, approvals, environments. Technical risks stay in architecture.md section 11.
 | Risk | Impact | Mitigation |
 |---|---|---|
 
 ## 5. Definition of done
-- All tasks merged into `{{BASE_BRANCH}}`; REQ acceptance criteria verified by QA test cases
+- Every issue PR merged into `feature/impl-<feature-slug>`, and the feature PR into `{{BASE_BRANCH}}` approved at G4
+- Every acceptance criterion verified (Testing Strategy section 4 and QA test cases)
 - Quality gates in AGENTS.md pass
 - Translations complete ({{LOCALE_CODES}}); docs updated in the same PRs
 

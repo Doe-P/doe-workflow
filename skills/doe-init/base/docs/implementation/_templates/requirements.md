@@ -24,13 +24,26 @@ related: []
 <User type, login state, where the feature starts (screen, menu, deep link, notification…).>
 
 ## 4. Functional requirements
-| ID | Requirement | Priority | Acceptance criteria |
-|---|---|---|---|
-| <KEY>-REQ-01 | | Must | Given … When … Then … |
+Priority: **Must** = done before G4 · **Should** = may be deferred only with a recorded `<KEY>-D-NN`
+decision · **Could** = done if time allows.
+
+Include the error, empty and permission-denied outcomes the user sees as requirements, not only the
+happy path. How each state looks belongs in ui-ux-spec.md.
+
+| ID | Requirement | Priority |
+|---|---|---|
+| <KEY>-REQ-01 | | Must |
+
+### <KEY>-REQ-01 — <short title>
+- AC-1: Given … When … Then …
+- AC-2: Given … When … Then …
+
+Each acceptance criterion is referenced as `<KEY>-REQ-NN/AC-N` (tasks, handoffs, test cases, reviews).
 
 ## 5. Non-functional requirements
 - Localization: all copy in {{LANGUAGES}}
 - Environments affected: {{FLAVORS}}
+- Platforms affected: {{PLATFORMS}}
 - Security: authentication / authorization / sensitive data (state which apply, or "none")
 - Feature flag / kill switch: <name and source, or "none">
 - Offline / timeout / unknown-result behaviour:
@@ -39,14 +52,18 @@ related: []
 <Backend APIs (link api-spec.md), other features, device permissions, release gates.>
 
 ## 7. Decisions
-| ID | Decision | Decided by | Date |
-|---|---|---|---|
-| <KEY>-D-01 | | Developer | |
+Feature scope and behaviour only. A technical decision that departs from `docs/project/` is an ADR.
+
+| ID | Decision | Rationale | Decided by | Date |
+|---|---|---|---|---|
+| <KEY>-D-01 | | | Developer | |
 
 ## 8. Open questions
-| ID | Question | For (Developer / Backend / Product) | Asked (date, channel) | Answer |
-|---|---|---|---|---|
-| <KEY>-Q-01 | | | | |
+`Blocks` = the earliest gate that cannot be approved while the question is unanswered (G1 / G2 / G3 / —).
+
+| ID | Question | For (Developer / Backend / Product) | Blocks | Asked (date, channel) | Answer (date, channel) |
+|---|---|---|---|---|---|
+| <KEY>-Q-01 | | | G1 | | |
 
 ## Changelog
 - YYYY-MM-DD — Draft created

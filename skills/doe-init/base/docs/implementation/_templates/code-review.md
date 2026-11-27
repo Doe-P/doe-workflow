@@ -27,7 +27,7 @@ related: [#<N>, <KEY>-T-NN, <KEY>-REQ-NN, handoffs/<N>-<KEY>-T-NN.md]
 ## 2. Requirement compliance
 | REQ / acceptance criterion | Implemented? | Evidence (file:line or test) |
 |---|---|---|
-| <KEY>-REQ-NN — <criterion> | Yes / Partly / No | |
+| <KEY>-REQ-NN/AC-N — <criterion> | Yes / Partly / No | |
 
 Edge cases and error handling checked: <list>
 

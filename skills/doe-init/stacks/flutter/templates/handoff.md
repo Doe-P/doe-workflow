@@ -27,10 +27,10 @@ related: [#<N>, <KEY>-T-NN, <KEY>-REQ-NN]
 - <path to reference file> — <what to copy from it>
 
 ## Design (UI tasks)
-- `design/<screen>.png` + frame id from ui-ux-spec.md (states, tokens, copy)
+- {{DESIGN_TOOL}} frame id, or `design/<screen>.html#<state>` for the HTML fallback, from ui-ux-spec.md (states, tokens, copy). No image exports.
 
 ## Acceptance criteria
-- [ ] …
+- [ ] <KEY>-REQ-NN/AC-N — <criterion, copied from requirements.md>
 
 ## Tests to add
 - [ ] test/…/<f>/… — <cases> (bug fix: must fail before the fix)

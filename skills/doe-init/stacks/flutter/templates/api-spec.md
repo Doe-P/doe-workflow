@@ -15,7 +15,7 @@ related: []
 
 > Source of truth: `api/<backend doc>.md` (backend document kept verbatim, version/date: …).
 > This file restates only what the app uses. Never invent fields: anything not in the
-> backend doc goes to Open questions in requirements.md.
+> backend doc goes to Open questions in requirements.md (`Blocks: G1` unless it can wait for a later gate).
 
 ## <METHOD> <path>
 - **Constant:** `<name>` in `{{ENDPOINTS_FILE}}`
@@ -39,6 +39,8 @@ related: []
 ```
 
 ### Errors
+`REQ` takes `<KEY>-REQ-NN` or `<KEY>-REQ-NN/AC-N` (usually the criterion for that error).
+
 | Code / status | Meaning | App behaviour | REQ |
 |---|---|---|---|
 | <session expired code> | Session expired | <as existing app behaviour> | |

@@ -1,6 +1,6 @@
 # ADR-NNNN: <Decision title>
 
-- **Status:** Proposed | Accepted | Deprecated | Superseded by ADR-XXXX
+- **Status:** Proposed | Accepted | Deprecated | Superseded by ADR-XXXX (Proposed until G2 is approved)
 - **Date:** YYYY-MM-DD
 - **Deciders:** {{DEVELOPER}}, Claude Code (author)
 - **Related:** <KEY>-REQ-…, #issue, PR

@@ -22,6 +22,12 @@ related: []
 | State ({{STATE_LIB}}) | state transitions | {{TEST_LIBS}} |
 | Models / mappers / policies | fromJson/toJson, edge cases | flutter_test |
 
+Error paths: every row of the Errors table in api-mapping.md gets a test where the error is converted
+(datasource / repository) and a state test for what the user sees. List them:
+
+| Error (api-mapping.md) | Conversion test | State test |
+|---|---|---|
+
 A bug fix needs a test that fails on the commit before the fix.
 
 ## 2. Manual QA
@@ -34,8 +40,12 @@ A bug fix needs a test that fails on the commit before the fix.
 <Where test accounts come from. Never commit credentials.>
 
 ## 4. Requirement coverage
-| REQ | Automated | Manual (TC IDs) |
-|---|---|---|
+One row per acceptance criterion in requirements.md. G3 cannot be approved while a **Must** criterion has
+no task or no test (automated or manual).
+
+| REQ / AC | Priority | Task | Automated (test file) | Manual (TC IDs) |
+|---|---|---|---|---|
+| <KEY>-REQ-01/AC-1 | Must | <KEY>-T-01 | test/…/<f>/… | <KEY>-TC-01 |
 
 ## 5. Gates
 `flutter analyze`: 0 errors, no new issues vs baseline · `flutter test --reporter json`: all pass

@@ -17,6 +17,8 @@ related: []
 - From: <route / screen / notification>
 - Preconditions: logged in, account selected, permissions, …
 
+`REQ` columns take `<KEY>-REQ-NN` or, when a step proves one criterion, `<KEY>-REQ-NN/AC-N`.
+
 ## Main flow
 | Step | Screen (route path) | User action | System response | REQ |
 |---|---|---|---|---|

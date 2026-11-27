@@ -13,6 +13,8 @@ related: []
 
 # API Mapping — <Feature>
 
+Questions raised while mapping go to Open questions in requirements.md (`Blocks: G2` unless they can wait).
+
 ## Request: Params → body model → JSON
 | Params field (domain/params) | Model field (data/models) | JSON key | Conversion |
 |---|---|---|---|
@@ -21,6 +23,16 @@ related: []
 ## Response: JSON → model → entity
 | JSON key | Model field | Entity field | Type / conversion | Null handling |
 |---|---|---|---|---|
+
+## Errors: API → app → user
+One row per error in api-spec.md, plus network loss, timeout and unparsable response.
+Use the project's existing error types ({{RESULT_TYPE}}); a new error type needs an ADR.
+
+| Code / status (api-spec.md) | Data layer (exception) | Returned to caller (failure / result) | State | Message key | REQ |
+|---|---|---|---|---|---|
+| <session expired code> | | | | | |
+| Network lost | | | | | |
+| Timeout | | | | | |
 
 ## Files
 - Datasource: `{{FEATURES_DIR}}<f>/…`
